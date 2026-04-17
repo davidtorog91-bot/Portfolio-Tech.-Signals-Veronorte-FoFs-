@@ -1,0 +1,1 @@
+# Portfolio-Tech.-Signals-Veronorte-FoFs-
