@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Tech Signals — Veronorte Q1 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --surface: #181818;
+      --surface-2: #222222;
+      --surface-3: #2a2a2a;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(255,255,255,0.15);
+      --border-active: rgba(255,255,255,0.25);
+      --text: #e8e8e8;
+      --text-secondary: #999999;
+      --text-dim: #666666;
+      --green: #39FF14;
+      --green-dim: rgba(57,255,20,0.15);
+      --green-text: #39FF14;
+      --cyan: #18EDFF;
+      --amber: #F5A623;
+      --coral: #F0997B;
+      --purple: #AFA9EC;
+      --blue: #85B7EB;
+      --teal: #5DCAA5;
+      --sans: 'Inter', -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .header-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green);
+      opacity: 0.7;
+      margin-bottom: 8px;
+    }
+    .header-title {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .header-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .diagram {
+      display: flex;
+      gap: 0;
+      position: relative;
+    }
+
+    .sovereignty-bar {
+      width: 36px;
+      min-width: 36px;
+      border: 1.5px dashed rgba(57,255,20,0.35);
+      border-right: none;
+      border-radius: 12px 0 0 12px;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .sovereignty-bar:hover {
+      border-color: rgba(57,255,20,0.55);
+      background: rgba(57,255,20,0.03);
+    }
+    .sovereignty-bar.active {
+      border-color: rgba(57,255,20,0.7);
+      background: rgba(57,255,20,0.05);
+    }
+    .sov-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-90deg);
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      opacity: 0.6;
+    }
+
+    .main-area {
+      flex: 1;
+      border: 1.5px dashed rgba(57,255,20,0.35);
+      border-left: none;
+      border-radius: 0 12px 12px 0;
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .layer-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+
+    .app-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .box {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .box:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+    .box.active {
+      border-color: var(--border-active);
+      background: var(--surface-2);
+    }
+    .box-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+    }
+    .box-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .box-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .box-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    .defense-inner {
+      border: 0.5px dashed var(--border-hover);
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-top: 6px;
+    }
+
+    .arrow-label {
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 6px 0 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .arrow-stem {
+      width: 14px;
+      height: 22px;
+      position: relative;
+      margin-bottom: 4px;
+    }
+    .arrow-stem::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 6px;
+      width: 1.5px;
+      transform: translateX(-50%);
+      background: linear-gradient(to top, rgba(57,255,20,0.6), rgba(57,255,20,0.2));
+      border-radius: 1px;
+    }
+    .arrow-stem::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -1px;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 6px solid rgba(57,255,20,0.75);
+    }
+
+    .supply-outer {
+      border: 0.5px solid var(--border-hover);
+      border-radius: 10px;
+      padding: 10px 10px 12px;
+    }
+    .supply-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      padding-left: 4px;
+      margin-bottom: 8px;
+    }
+    .supply-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .infra-row {
+      display: flex;
+      gap: 8px;
+    }
+    .infra-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .space-col {
+      width: 130px;
+      min-width: 130px;
+      background: var(--surface);
+      border: 0.5px dashed var(--border);
+      border-radius: 8px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .space-col:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-2);
+    }
+    .space-col.active {
+      border-color: var(--border-active);
+      background: var(--surface-2);
+    }
+    .space-divider {
+      height: 1px;
+      width: 50%;
+      background: var(--border);
+      margin: 10px 0;
+    }
+
+    .detail-panel {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 0.5px solid var(--border-hover);
+      border-radius: 10px;
+      padding: 20px;
+      display: none;
+      animation: slideIn 0.25s ease-out;
+    }
+    .detail-panel.show { display: block; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .detail-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .detail-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .detail-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .detail-section-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+
+    .sub-list {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sub-item {
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      overflow: hidden;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sub-item:hover {
+      border-color: var(--border-hover);
+    }
+    .sub-item.open {
+      border-color: var(--border-active);
+    }
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sub-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sub-number {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      font-weight: 400;
+    }
+    .sub-caret {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      transition: transform 0.2s;
+    }
+    .sub-item.open .sub-caret {
+      transform: rotate(90deg);
+      color: var(--text-secondary);
+    }
+    .sub-body {
+      display: none;
+      padding: 10px 14px 12px;
+      border-top: 0.5px solid var(--border);
+    }
+    .sub-item.open .sub-body {
+      display: block;
+    }
+    .micro-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .micro-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .micro-item {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      padding-left: 12px;
+      position: relative;
+    }
+    .micro-item::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--text-dim);
+    }
+    .micro-group {
+      margin-top: 10px;
+    }
+    .micro-group:first-child {
+      margin-top: 0;
+    }
+    .micro-group-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .sub-note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.6;
+      font-style: italic;
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.02);
+      border-left: 2px solid var(--border-hover);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .theme-note {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.6;
+      font-style: italic;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.02);
+      border-left: 2px solid var(--amber);
+      border-radius: 0 4px 4px 0;
+    }
+    .theme-note.warn {
+      border-left-color: var(--coral);
+    }
+
+    .close-btn {
+      background: rgba(57,255,20,0.04);
+      border: 0.5px solid rgba(57,255,20,0.4);
+      border-radius: 6px;
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-top: 12px;
+    }
+    .close-btn:hover {
+      border-color: rgba(57,255,20,0.7);
+      background: rgba(57,255,20,0.08);
+      color: var(--green);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 700px) {
+      .app-row { flex-direction: column; }
+      .supply-row { flex-direction: column; }
+      .infra-row { flex-direction: column; }
+      .space-col { width: 100%; min-width: auto; }
+      .sovereignty-bar { display: none; }
+      .main-area { border-radius: 12px; border-left: 1.5px dashed rgba(57,255,20,0.35); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="header-eyebrow">Veronorte · Q1 2026</div>
+    <div class="header-title">Portfolio Tech Signals</div>
+    <div class="header-sub">7 core signals · Causal chain view</div>
+  </div>
+
+  <div class="diagram">
+
+    <div class="sovereignty-bar" data-id="sovereignty">
+      <span class="sov-text">New Sovereignty Perimeter · Cybersecurity · AI Safety · Governance</span>
+    </div>
+
+    <div class="main-area">
+
+      <div class="layer-label">Applications</div>
+      <div class="app-row">
+        <div class="box" data-id="agentic" style="flex:2.2">
+          <div class="box-accent" style="background:#5DCAA5"></div>
+          <div class="box-title">The Agentic Shift</div>
+          <div class="box-sub">Synthetic pros · Back-office · Diagnosis · Education · Content · Verticals</div>
+          <div class="box-meta">Application</div>
+        </div>
+        <div class="box" data-id="bio" style="flex:1.3">
+          <div class="box-accent" style="background:#F0997B"></div>
+          <div class="box-title">Biological Time Acceleration</div>
+          <div class="box-sub">Molecular design · Gene therapies · Longevity · R&D</div>
+          <div class="box-meta">Application</div>
+        </div>
+        <div class="box" data-id="physical" style="flex:1.6">
+          <div class="box-accent" style="background:#85B7EB"></div>
+          <div class="box-title">Physical Intelligence</div>
+          <div class="box-sub">Robotics · Industrial · Logistics</div>
+          <div class="defense-inner">
+            <div class="box-sub">Autonomous defense · Anduril · Forterra · Mach</div>
+          </div>
+          <div class="box-meta">Application</div>
+        </div>
+      </div>
+
+      <div class="arrow-label"><span class="arrow-stem"></span>Enables</div>
+
+      <div class="layer-label">Intelligence Supply Chain</div>
+      <div class="infra-row">
+        <div class="infra-main">
+
+          <div class="supply-outer">
+            <div class="supply-title">Intelligence supply chain</div>
+            <div class="supply-row">
+              <div class="box" data-id="silicon" style="flex:1">
+                <div class="box-accent" style="background:#AFA9EC"></div>
+                <div class="box-title">The New Silicon</div>
+                <div class="box-sub">Inference chips · Interconnect · Compute</div>
+                <div class="box-meta">Supply chain</div>
+              </div>
+              <div class="box" data-id="factory" style="flex:1">
+                <div class="box-accent" style="background:#7F77DD"></div>
+                <div class="box-title">The Intelligence Factory</div>
+                <div class="box-sub">Foundation models · Data · DevTools</div>
+                <div class="box-meta">Supply chain</div>
+              </div>
+            </div>
+            <div class="box" data-id="blockchain" style="margin-top:8px;border-style:dashed;min-height:auto;padding:8px 14px">
+              <div class="box-title" style="font-size:12px;color:var(--text-secondary)">Blockchain · under observation</div>
+              <div class="box-meta">Minimal portfolio evidence</div>
+            </div>
+          </div>
+
+          <div class="arrow-label"><span class="arrow-stem"></span>Powers</div>
+
+          <div class="box" data-id="energy">
+            <div class="box-accent" style="background:#F5A623"></div>
+            <div class="box-title">The New Energy Frontier</div>
+            <div class="box-sub">Fusion · Batteries · Industrial decarbonization</div>
+            <div class="box-meta">Base layer</div>
+          </div>
+
+        </div>
+
+        <div class="space-col" data-id="space">
+          <div class="box-title" style="font-size:13px">Space Economy</div>
+          <div class="box-sub" style="margin-top:8px">Launch · Satellites · Comms · Geospatial</div>
+          <div class="space-divider"></div>
+          <div class="box-sub" style="font-style:italic;opacity:0.5">Orbital data centers · Space energy</div>
+          <div class="box-meta" style="margin-top:10px">Transversal</div>
+          <div class="box-meta" style="font-style:italic">Narrow but real</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="detail-panel" id="detail-panel">
+    <div class="detail-header">
+      <div class="detail-title" id="detail-title"></div>
+      <div class="detail-badge" id="detail-badge"></div>
+    </div>
+    <div class="detail-desc" id="detail-desc"></div>
+    <div class="detail-section-title">Sub-signals · click to expand micro-signals</div>
+    <div class="sub-list" id="detail-subs"></div>
+    <div id="detail-theme-note"></div>
+    <button class="close-btn" onclick="closeDetail()">Close</button>
+  </div>
+
+  <div class="footer">
+    Veronorte Intelligence Unit · Portfolio Signals, 2026 · Next update Q2 2026
+  </div>
+
+</div>
+
+<script>
+var themes = {
+  energy: {
+    title: "The New Energy Frontier",
+    signal: "Base layer",
+    signalStyle: "background:rgba(245,166,35,0.15);color:#F5A623",
+    desc: "The energy transition reorganized around three coherent technological levers: generating new primary energy, storing it, and decarbonizing the hard-to-abate physical sectors that consume it. Sustains itself independently of AI — data center demand compressed the urgency and accelerated the deployment window.",
+    subs: [
+      {
+        number: "1.1",
+        name: "Next-Generation Energy Production",
+        micros: [
+          "Compact fusion reactors",
+          "Natural geologic hydrogen exploration"
+        ]
+      },
+      {
+        number: "1.2",
+        name: "Advanced Batteries & Energy Storage",
+        micros: [
+          "Piezoacoustic battery enhancement",
+          "Lithium-ion recycling",
+          "Thermochemical long-duration storage",
+          "Next-gen battery chemistries"
+        ]
+      },
+      {
+        number: "1.3",
+        name: "Industrial Decarbonization",
+        micros: [
+          "Sustainable aviation and marine fuels",
+          "Direct air capture",
+          "Genetic crop improvement",
+          "Sustainable mineral extraction for battery metals",
+          "Electric marine propulsion"
+        ]
+      }
+    ]
+  },
+
+  silicon: {
+    title: "The New Silicon",
+    signal: "Supply chain",
+    signalStyle: "background:rgba(175,169,236,0.15);color:#AFA9EC",
+    desc: "The hardware backbone of the AI stack — inference silicon, distributed compute fabric, data center interconnect, and the power infrastructure that feeds it. A thesis that GPU-centric, NVIDIA-dominated architectures leave structural room for purpose-built inference hardware, optical interconnects, and specialized power electronics.",
+    subs: [
+      {
+        number: "2A.1",
+        name: "Inference Hardware & Specialized Compute",
+        micros: [
+          "Custom AI inference chips",
+          "Distributed compute platforms for training and inference",
+          "Unified AI infrastructure",
+          "Solid-state transformers for data center power"
+        ]
+      },
+      {
+        number: "2A.2",
+        name: "Data Center Interconnect & Networking",
+        micros: [
+          "Coherent optical interconnects",
+          "Ultra-high-bandwidth GPU cluster data movement",
+          "Next-gen RF/mmWave chipsets"
+        ]
+      }
+    ],
+    note: "Frontiers under observation: quantum computing (0 companies in portfolio) and biocomputing (0 direct companies; Somite Therapeutics is adjacent but therapeutic in application). Biocomputing is a compute paradigm — biology replacing transistors — and belongs here rather than in Biological Time Acceleration."
+  },
+
+  factory: {
+    title: "The Intelligence Factory",
+    signal: "Supply chain",
+    signalStyle: "background:rgba(127,119,221,0.15);color:#7F77DD",
+    desc: "The software layer of the AI stack — foundation models, data infrastructure, orchestration frameworks, and specialized/efficient models. The emerging pattern is a shift from monolithic frontier models toward compound systems: multiple specialized models composed by orchestration layers, with routing and verification between them.",
+    subs: [
+      {
+        number: "2B.1",
+        name: "Foundation Models & Frontier AI",
+        micros: [
+          "General-purpose frontier LLMs",
+          "Diffusion-based language generation",
+          "Japanese AI labs and evolutionary model approaches",
+          "Symbolic/mathematical frameworks",
+          "Regional/language-specific models"
+        ],
+        note: "Anthropic lives here as a foundation model — not under AI Safety (6.3). Anthropic is a model that does safety, not a standalone safety solution."
+      },
+      {
+        number: "2B.2",
+        name: "Data Infrastructure & Quality",
+        micros: [
+          "Unstructured-to-structured data pipelines",
+          "ML dataset quality and label cleaning",
+          "Enterprise data intelligence via generative AI"
+        ]
+      },
+      {
+        number: "2B.3",
+        name: "Orchestration, Developer Tools & Specialized Models",
+        groups: [
+          {
+            label: "Developer frameworks & tooling",
+            items: [
+              "LLM application frameworks",
+              "Multi-model routing and access",
+              "Cloud IDE and collaborative coding",
+              "LLM monitoring and testing"
+            ]
+          },
+          {
+            label: "Edge compute & deployment",
+            items: ["Edge computing and AI deployment"]
+          },
+          {
+            label: "Agent orchestration & economy infrastructure",
+            items: [
+              "AI agent orchestration SDKs",
+              "AI agent monetization infrastructure",
+              "AI agent conversion optimization"
+            ]
+          },
+          {
+            label: "Specialized & efficient models",
+            items: [
+              "Task-specific small language models",
+              "Domain-specific conversational models",
+              "AI behavior simulation for market research"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  blockchain: {
+    title: "Blockchain & Digital Assets",
+    signal: "Under observation",
+    signalStyle: "background:rgba(255,255,255,0.06);color:#666",
+    desc: "Decentralized infrastructure with independent innovation cycles — distinct from the AI stack. Minimal evidence in the current portfolio. Retained as an observation note rather than a standalone theme because the portfolio signal is too thin to sustain a thesis.",
+    subs: [
+      {
+        number: "2C",
+        name: "Decentralized Infrastructure (observation)",
+        micros: [
+          "Single portfolio exposure through one GP"
+        ]
+      }
+    ],
+    note: "If the FoF seeks exposure to this theme, it requires intentional GP selection with an explicit crypto/web3 thesis."
+  },
+
+  agentic: {
+    title: "The Agentic Shift & Professional Disintermediation",
+    signal: "Application",
+    signalStyle: "background:rgba(93,202,165,0.15);color:#5DCAA5",
+    desc: "AI stopped assisting and started executing. Complete cognitive workflows — professional services, horizontal agent platforms, search and knowledge, back-office, clinical care, education, content, vertical industry workflows — are being substituted rather than augmented. The business model of software is shifting from per-seat licensing to pay-per-outcome. Sub-signals are organized by type of structural change, not by industry sector.",
+    subs: [
+      {
+        number: "3.1",
+        name: "Synthetic Professionals",
+        micros: [
+          "Full-stack autonomous software engineering",
+          "Open-source software engineering agents",
+          "Training data for coding agents",
+          "Autonomous accounting agents",
+          "Close automation platforms",
+          "Modern startup accounting",
+          "SaaS tax compliance automation",
+          "AI-powered legal document generation",
+          "AI legal strategy and case analysis",
+          "Legal practice management"
+        ]
+      },
+      {
+        number: "3.2",
+        name: "Horizontal Agent Platforms",
+        micros: [
+          "Web-browsing autonomous agents",
+          "Enterprise process automation via AI agents",
+          "Natural-language workflow automation"
+        ]
+      },
+      {
+        number: "3.3",
+        name: "AI-Powered Search & Knowledge",
+        micros: [
+          "Conversational AI search",
+          "Enterprise knowledge management via AI",
+          "Consumer AI assistants"
+        ],
+        note: "Perplexity lives here as an application, not infrastructure. Although it exposes an API (Sonar), the core thesis is a consumer/prosumer product that rewires how users access information."
+      },
+      {
+        number: "3.4",
+        name: "The Autonomous Back-Office",
+        micros: [
+          "AI-powered global product sourcing",
+          "Procurement orchestration",
+          "AI vendor intelligence",
+          "AI sales outreach automation",
+          "Unified GTM operating systems",
+          "AI sales simulation and training",
+          "AI recruiting agents for staffing",
+          "Healthcare-specific recruiting",
+          "Enterprise CX automation",
+          "AI-powered timekeeping for professional services",
+          "Customer success optimization",
+          "IoT customer support",
+          "Frontline workforce automation",
+          "Scalable peer-to-peer training",
+          "Demand and supply chain planning",
+          "AI-driven deal intelligence"
+        ]
+      },
+      {
+        number: "3.5",
+        name: "The Democratized Diagnosis",
+        micros: [
+          "Ambient clinical documentation",
+          "AI-generated radiology reports",
+          "Universal medical foundation models",
+          "Automated MRI scanning",
+          "Referral automation",
+          "Specialty medication access",
+          "Medical supply access",
+          "Non-invasive blood pressure monitoring",
+          "Pediatric mental health AI therapy",
+          "Women's health and fertility AI",
+          "Autonomous revenue cycle",
+          "Digital therapeutics and care delivery"
+        ],
+        note: "Most convergent sub-signal in the portfolio — 11 GPs independently building into it."
+      },
+      {
+        number: "3.6",
+        name: "The Adaptive School",
+        micros: [
+          "AI tools for K-12 teachers",
+          "Personalized tutoring and assessment",
+          "Learning disability detection",
+          "New school models and microschools",
+          "Teacher professional development",
+          "K-12 data infrastructure",
+          "Career and workforce preparation"
+        ],
+        note: "⚠ Concentrated in Reach Capital. Multi-GP convergence is limited for this sub-signal — reflects a single GP's deep thesis rather than cross-portfolio agreement."
+      },
+      {
+        number: "3.7",
+        name: "Generative Content & Distribution",
+        micros: [
+          "Enterprise content and knowledge platform",
+          "AI video ad creation",
+          "AI design platform",
+          "Brand visibility in AI search citations",
+          "Communication intelligence and NLP",
+          "AI advertising automation",
+          "AI influencer marketing",
+          "Social media content management"
+        ]
+      },
+      {
+        number: "3.8",
+        name: "Reimagined Verticals",
+        groups: [
+          {
+            label: "GovTech & Regulated Domains",
+            items: [
+              "Government payments",
+              "Federal procurement intelligence",
+              "Policy and regulatory intelligence",
+              "Immigration services",
+              "Benefits application automation"
+            ]
+          },
+          {
+            label: "FinTech & Consumer Finance",
+            items: [
+              "LatAm payments and cross-border finance",
+              "SMB financial operations",
+              "Creator economy marketplaces",
+              "D2C gaming payments"
+            ]
+          },
+          {
+            label: "Real Estate & Construction",
+            items: [
+              "Assumable mortgage platforms",
+              "Property management",
+              "AI real estate listings",
+              "AR for construction BIM",
+              "Commercial real estate AI"
+            ]
+          },
+          {
+            label: "Logistics & Physical Operations",
+            items: [
+              "Fuel distribution and fleet software",
+              "Customs clearance automation",
+              "Telecom OSS/BSS",
+              "Industrial troubleshooting",
+              "Warehouse inventory AI"
+            ]
+          },
+          {
+            label: "Hospitality, Food & Local",
+            items: [
+              "Hospitality digital operations",
+              "AI restaurant marketplaces",
+              "Private chef operations"
+            ]
+          },
+          {
+            label: "Sports, Media & Entertainment",
+            items: [
+              "AI video/image generation for entertainment",
+              "Sports scheduling",
+              "College athletics front office",
+              "Fan engagement",
+              "Mobile game development"
+            ]
+          },
+          {
+            label: "Environmental Markets",
+            items: [
+              "Carbon credit verification and integrity",
+              "Environmental market intelligence"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  bio: {
+    title: "Biological Time Acceleration",
+    signal: "Application",
+    signalStyle: "background:rgba(240,153,123,0.15);color:#F0997B",
+    desc: "Biology operating at software cadence. The revolution is biological — genetic therapies, regenerative medicine, cellular engineering — and AI is the catalyst. Partially independent of AI (gene therapies are biology-first), but drug discovery and clinical trial optimization are fundamentally AI-accelerated.",
+    subs: [
+      {
+        number: "4.1",
+        name: "AI-Driven Molecular & Protein Design",
+        micros: [
+          "AI-native biotech platform",
+          "Protein engineering with ML",
+          "AI-designed antibodies",
+          "Macrocycle drug discovery",
+          "Computational drug discovery"
+        ]
+      },
+      {
+        number: "4.2",
+        name: "Next-Generation Gene & Cell Therapies",
+        micros: [
+          "Gene therapy platforms",
+          "Epigenetic reprogramming",
+          "Cell manufacturing automation",
+          "CRISPR-based microbiome editing",
+          "Genetic medicine delivery",
+          "Universal cell therapies",
+          "Cell-state engineering"
+        ]
+      },
+      {
+        number: "4.3",
+        name: "Longevity & Regenerative Medicine",
+        micros: [
+          "Partial cellular reprogramming",
+          "Mitochondrial therapeutics",
+          "Regenerative therapeutics"
+        ]
+      },
+      {
+        number: "4.4",
+        name: "Multi-Omics Diagnostics",
+        micros: [
+          "RNA-based diagnostics",
+          "Spatial omics platforms",
+          "Blood-based diagnostics and liquid biopsy",
+          "RNA foundation models for biology"
+        ],
+        note: "Biological/molecular diagnosis — distinct from clinical workflow AI in 3.5. The two are complementary: spatial maps feed clinicians; ambient transcripts feed the EHR. Different layers of the diagnostic stack."
+      },
+      {
+        number: "4.5",
+        name: "Clinical Trial & Formulation Optimization",
+        micros: [
+          "AI + robotics for drug formulation"
+        ]
+      },
+      {
+        number: "4.6",
+        name: "Life Sciences Data & Compliance Platforms",
+        micros: [
+          "Real-world evidence for drug development",
+          "Life sciences compliance",
+          "Research data platforms",
+          "AI-powered biomedical research"
+        ]
+      }
+    ]
+  },
+
+  physical: {
+    title: "Physical Intelligence — Robotics, Autonomous Systems & Defense",
+    signal: "Application",
+    signalStyle: "background:rgba(133,183,235,0.15);color:#85B7EB",
+    desc: "AI exiting the screen into the physical world. Foundation models for robotics, industrial automation, logistics, inspection, and autonomous defense platforms. Treated as a standalone theme because robotics has its own hardware thesis — supply chain economics, actuator physics, and sim-to-real transfer are distinct investment dimensions. Autonomous defense sits here because it is fundamentally hardware + autonomy.",
+    subs: [
+      {
+        number: "5.1",
+        name: "Robotics Foundation Models",
+        micros: [
+          "Humanoid and general-purpose robot foundation models",
+          "Skill generalization across robots",
+          "Embodied AI for industrial robots"
+        ]
+      },
+      {
+        number: "5.2",
+        name: "Industrial Automation, Logistics & Inspection",
+        micros: [
+          "Heavy equipment autonomy",
+          "Warehouse robotics",
+          "Industrial manufacturing automation",
+          "Industrial robotics",
+          "Commercial cleaning robotics",
+          "Warehouse motion planning",
+          "Visual inspection and industrial CV",
+          "Autonomous driver training and safety",
+          "Vehicle maintenance automation",
+          "Fleet telematics and safety"
+        ]
+      },
+      {
+        number: "5.3",
+        name: "Autonomous Defense",
+        micros: [
+          "Autonomous defense platforms and counter-UAS",
+          "Autonomous ground vehicles + mesh networking for defense",
+          "Weapons systems for defense",
+          "Autonomy for extreme environments",
+          "Arctic and polar defense R&D"
+        ],
+        note: "Separated from the sovereignty perimeter because the core thesis is hardware + physical autonomy, not governance or protection."
+      }
+    ]
+  },
+
+  sovereignty: {
+    title: "New Sovereignty Perimeter",
+    signal: "Perimeter",
+    signalStyle: "background:rgba(57,255,20,0.1);color:#39FF14",
+    desc: "The protective and governance envelope around the entire AI stack. Four dimensions: security operations (CISO-owned), data and AI governance (privacy/compliance buyer), AI safety and digital trust (interpretability, provenance, identity), and physical defense communications. Represented as a border that wraps every layer — transversal, not vertical. One of the most convergent signals in the portfolio.",
+    subs: [
+      {
+        number: "6.1",
+        name: "Security Operations",
+        micros: [
+          "Software supply chain security",
+          "Agentic SOC automation",
+          "AI-native security operations",
+          "Email and endpoint security",
+          "Browser and device security",
+          "Software vulnerability management",
+          "SBOM and supply chain transparency",
+          "Identity and access security"
+        ],
+        note: "Buyer: CISO and the SOC team. Thesis: AI-native replacement of traditional SOC workflows."
+      },
+      {
+        number: "6.2",
+        name: "Data, Privacy & AI Governance",
+        micros: [
+          "Data privacy and tokenization",
+          "AI tool governance and DLP",
+          "Privacy-preserving AI",
+          "Document-level security",
+          "Secure AI for regulated environments"
+        ],
+        note: "Buyer: Chief Privacy Officer, compliance, data governance — distinct from the CISO stack in 6.1."
+      },
+      {
+        number: "6.3",
+        name: "AI Safety, Interpretability & Digital Trust",
+        micros: [
+          "Mechanistic interpretability",
+          "AI content detection classifiers",
+          "Digital likeness and IP protection"
+        ],
+        note: "Anthropic is NOT included here — it lives in 2B.1 as a foundation model. There are no other pure AI safety companies in the portfolio."
+      },
+      {
+        number: "6.4",
+        name: "Defense Sensing & Communications",
+        micros: [
+          "Resilient mesh radios for defense",
+          "Defense engineering services",
+          "RF and UAS detection",
+          "Tactical energy and power",
+          "Military logistics AI",
+          "Federal procurement intelligence"
+        ],
+        note: "Forterra appears in both 5.3 (autonomous platforms) and 6.4 (field communications) — a dual-capability company spanning physical autonomy and resilient networking."
+      }
+    ]
+  },
+
+  space: {
+    title: "Space Economy",
+    signal: "Transversal",
+    signalStyle: "background:rgba(255,255,255,0.06);color:#999",
+    desc: "Space and its adjacent observation platforms — launch, satellite manufacturing, orbital communications, and earth/atmospheric observation. Represented as a vertical column that overlaps Energy and the Intelligence Supply Chain: space is not an application, it is infrastructure (launch = energy problem; satellites and comms = compute problem). Sustains itself independently of the AI wave.",
+    subs: [
+      {
+        number: "7.1",
+        name: "Launch & Space Transportation",
+        micros: [
+          "Reusable orbital-class launch",
+          "Orbital transfer vehicles"
+        ]
+      },
+      {
+        number: "7.2",
+        name: "Satellite Manufacturing & Orbital Communications",
+        micros: [
+          "Small satellite bus manufacturing",
+          "MicroGEO high-throughput satcom"
+        ]
+      },
+      {
+        number: "7.3",
+        name: "Geospatial & Atmospheric Data Platforms",
+        micros: [
+          "High-precision positioning and earth observation",
+          "Stratospheric balloon atmospheric data platforms"
+        ]
+      }
+    ],
+    note: "⚠ Transparency note: exposure is concentrated across 4 GPs (DFJ Growth, XYZ, nfx, Khosla Ventures). The signal is real but narrow — FoF exposure runs through a small number of category leaders rather than a deep cross-GP thesis.",
+    noteType: "warn"
+  }
+};
+
+var panel = document.getElementById('detail-panel');
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function renderMicros(sub) {
+  var html = '';
+  if (sub.groups && sub.groups.length) {
+    sub.groups.forEach(function(g) {
+      html += '<div class="micro-group">';
+      html += '<div class="micro-group-label">' + escapeHtml(g.label) + '</div>';
+      html += '<div class="micro-list">';
+      g.items.forEach(function(item) {
+        html += '<div class="micro-item">' + escapeHtml(item) + '</div>';
+      });
+      html += '</div></div>';
+    });
+  } else if (sub.micros && sub.micros.length) {
+    html += '<div class="micro-label">Micro-signals</div>';
+    html += '<div class="micro-list">';
+    sub.micros.forEach(function(item) {
+      html += '<div class="micro-item">' + escapeHtml(item) + '</div>';
+    });
+    html += '</div>';
+  }
+  if (sub.note) {
+    html += '<div class="sub-note">' + escapeHtml(sub.note) + '</div>';
+  }
+  return html;
+}
+
+function showDetail(id) {
+  var d = themes[id];
+  if (!d) return;
+
+  document.querySelectorAll('[data-id]').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  document.querySelector('[data-id="' + id + '"]').classList.add('active');
+
+  document.getElementById('detail-title').textContent = d.title;
+  var badge = document.getElementById('detail-badge');
+  badge.textContent = d.signal;
+  badge.style.cssText = d.signalStyle;
+
+  document.getElementById('detail-desc').textContent = d.desc;
+
+  var subsHtml = '';
+  d.subs.forEach(function(s, idx) {
+    subsHtml += '<div class="sub-item">';
+    subsHtml += '<div class="sub-header">';
+    subsHtml += '<span class="sub-name">';
+    if (s.number) {
+      subsHtml += '<span class="sub-number">' + escapeHtml(s.number) + '</span>';
+    }
+    subsHtml += escapeHtml(s.name);
+    subsHtml += '</span>';
+    subsHtml += '<span class="sub-caret">▸</span>';
+    subsHtml += '</div>';
+    subsHtml += '<div class="sub-body">' + renderMicros(s) + '</div>';
+    subsHtml += '</div>';
+  });
+  document.getElementById('detail-subs').innerHTML = subsHtml;
+
+  // Attach listeners to sub-items for expansion
+  document.querySelectorAll('#detail-subs .sub-item').forEach(function(el) {
+    el.querySelector('.sub-header').addEventListener('click', function() {
+      el.classList.toggle('open');
+    });
+  });
+
+  // Theme-level note
+  var noteEl = document.getElementById('detail-theme-note');
+  if (d.note) {
+    var noteClass = d.noteType === 'warn' ? 'theme-note warn' : 'theme-note';
+    noteEl.innerHTML = '<div class="' + noteClass + '">' + escapeHtml(d.note) + '</div>';
+  } else {
+    noteEl.innerHTML = '';
+  }
+
+  panel.classList.add('show');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function closeDetail() {
+  panel.classList.remove('show');
+  document.querySelectorAll('[data-id]').forEach(function(el) {
+    el.classList.remove('active');
+  });
+}
+
+document.querySelectorAll('[data-id]').forEach(function(el) {
+  el.addEventListener('click', function() {
+    showDetail(this.dataset.id);
+  });
+});
+</script>
+
+</body>
+</html>
